@@ -11,204 +11,83 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FAFAF8;
-    --bg2: #F2F1EE;
-    --bg3: #E8E7E3;
-    --text: #1A1917;
-    --text2: #6B6860;
-    --border: #D8D7D3;
-    --pink: #E8527A;
-    --pink-light: #FBEAF0;
-    --pink-border: #F0A8BF;
-    --green: #3B7A2E;
-    --green-light: #EAF3DE;
-    --green-border: #97C459;
-    --teal: #0F6E56;
-    --teal-light: #E1F5EE;
-    --teal-border: #5DCAA5;
-    --red: #C93A38;
-    --radius: 14px;
-    --radius-sm: 10px;
+    --bg:#FAFAF8;--bg2:#F2F1EE;--bg3:#E8E7E3;--text:#1A1917;--text2:#6B6860;--border:#D8D7D3;
+    --pink:#E8527A;--pink-light:#FBEAF0;--pink-border:#F0A8BF;
+    --green:#3B7A2E;--green-light:#EAF3DE;--green-border:#97C459;
+    --teal:#0F6E56;--teal-light:#E1F5EE;--teal-border:#5DCAA5;
+    --red:#C93A38;--radius:14px;--radius-sm:10px;
   }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-  html, body {
-    height: 100%;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Noto Sans JP', sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  #app {
-    max-width: 430px;
-    margin: 0 auto;
-    min-height: 100%;
-    padding: 0 0 48px;
-  }
-
-  /* ---- header ---- */
-  .header {
-    padding: 56px 20px 20px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 24px;
-  }
-  .header h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
-  .header p { font-size: 12px; color: var(--text2); margin-top: 3px; }
-
-  /* ---- screens ---- */
-  .screen { display: none; padding: 0 20px; }
-  .screen.active { display: block; }
-
-  /* ---- label ---- */
-  .lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; color: var(--text2); text-transform: uppercase; margin-bottom: 10px; }
-
-  /* ---- input ---- */
-  .input-row { display: flex; gap: 8px; align-items: center; margin-bottom: 20px; }
-  input[type="number"] {
-    flex: 1;
-    font-family: 'DM Mono', monospace;
-    font-size: 28px;
-    font-weight: 500;
-    padding: 14px 16px;
-    border-radius: var(--radius-sm);
-    border: 1.5px solid var(--border);
-    background: #fff;
-    color: var(--text);
-    text-align: center;
-    outline: none;
-    transition: border-color 0.2s;
-    -webkit-appearance: none;
-  }
-  input[type="number"]:focus { border-color: var(--text); }
-  .unit { font-size: 14px; color: var(--text2); font-weight: 500; white-space: nowrap; }
-
-  /* ---- buttons ---- */
-  .btn {
-    width: 100%;
-    padding: 15px;
-    border-radius: var(--radius-sm);
-    border: 1.5px solid var(--border);
-    background: #fff;
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 600;
-    font-family: 'Noto Sans JP', sans-serif;
-    cursor: pointer;
-    margin-bottom: 10px;
-    transition: background 0.15s, transform 0.1s, opacity 0.15s;
-    letter-spacing: -0.2px;
-  }
-  .btn:active { transform: scale(0.97); }
-  .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .btn-primary:active { opacity: 0.8; }
-  .btn-danger { color: var(--red); border-color: #F5C4C4; }
-  .btn-danger:active { background: #FDF0F0; }
-  .btn-ghost { background: transparent; border-color: transparent; color: var(--text2); font-size: 14px; }
-
-  /* ---- banner ---- */
-  .banner {
-    border-radius: var(--radius-sm);
-    padding: 13px 15px;
-    margin-bottom: 16px;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.5;
-  }
-  .banner-green { background: var(--green-light); color: var(--green); border: 1px solid var(--green-border); }
-  .banner-pink  { background: var(--pink-light);  color: #72243E;     border: 1px solid var(--pink-border); }
-  .banner-teal  { background: var(--teal-light);  color: var(--teal); border: 1px solid var(--teal-border); }
-
-  /* ---- cheer ---- */
-  .cheer-box {
-    display: none;
-    gap: 12px;
-    align-items: flex-start;
-    background: var(--pink-light);
-    border: 1px solid var(--pink-border);
-    border-radius: var(--radius-sm);
-    padding: 14px;
-    margin-bottom: 14px;
-  }
-  .cheer-box.show { display: flex; animation: slideIn 0.35s ease-out; }
-  .cheer-icon { font-size: 22px; line-height: 1.3; flex-shrink: 0; }
-  .cheer-inner { }
-  .cheer-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; color: var(--pink); margin-bottom: 4px; }
-  .cheer-text { font-size: 13px; color: #72243E; line-height: 1.7; }
-
-  /* ---- gauge ---- */
-  .gauge-wrap { margin: 20px 0 8px; }
-  .gauge-track {
-    height: 16px;
-    border-radius: 8px;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    overflow: hidden;
-  }
-  .gauge-fill {
-    height: 100%;
-    border-radius: 8px;
-    background: var(--text);
-    transition: width 0.65s cubic-bezier(0.34,1.56,0.64,1);
-  }
-  .gauge-fill.over { background: linear-gradient(90deg, #2D5A1F 0%, #4A9A35 50%, #1D9E75 100%); }
-  .gauge-meta { display: flex; justify-content: space-between; margin-top: 7px; font-size: 11px; color: var(--text2); font-family: 'DM Mono', monospace; }
-
-  /* ---- stat grid ---- */
-  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-  .stat-card { background: var(--bg2); border-radius: var(--radius-sm); padding: 14px; border: 1px solid var(--border); }
-  .stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.7px; color: var(--text2); text-transform: uppercase; margin-bottom: 6px; }
-  .stat-value { font-size: 22px; font-weight: 700; font-family: 'DM Mono', monospace; letter-spacing: -1px; line-height: 1; }
-  .stat-unit { font-size: 12px; font-weight: 400; color: var(--text2); margin-left: 2px; font-family: 'Noto Sans JP', sans-serif; }
-
-  /* ---- divider ---- */
-  .divider { height: 1px; background: var(--border); margin: 20px 0; }
-
-  /* ---- log ---- */
-  .log-scroll { max-height: 150px; overflow-y: auto; }
-  .log-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--bg3); font-size: 13px; }
-  .log-item:last-child { border-bottom: none; }
-  .log-num { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text2); margin-right: 6px; }
-  .log-val { font-family: 'DM Mono', monospace; font-weight: 500; color: var(--text2); }
-
-  /* ---- result ---- */
-  .result-hero {
-    background: var(--bg2);
-    border-radius: var(--radius);
-    padding: 28px 24px;
-    text-align: center;
-    margin-bottom: 16px;
-    border: 1px solid var(--border);
-  }
-  .result-time { font-size: 48px; font-weight: 700; font-family: 'DM Mono', monospace; letter-spacing: -3px; line-height: 1; margin-bottom: 6px; }
-  .result-sub { font-size: 13px; color: var(--text2); margin-bottom: 16px; }
-  .badge { display: inline-block; padding: 5px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; letter-spacing: 0.3px; }
-  .badge-over { background: var(--teal-light); color: var(--teal); }
-  .badge-achieved { background: var(--green-light); color: var(--green); }
-  .badge-partial { background: var(--bg3); color: var(--text2); }
-  .result-cheer { font-size: 13px; color: var(--text2); line-height: 1.8; text-align: center; margin-bottom: 20px; white-space: pre-line; }
-
-  /* ---- history ---- */
-  .history-item { padding: 13px 0; border-bottom: 1px solid var(--bg3); }
-  .history-item:last-child { border-bottom: none; }
-  .history-date { font-size: 11px; color: var(--text2); margin-bottom: 5px; }
-  .history-row { display: flex; justify-content: space-between; align-items: center; }
-  .history-time { font-family: 'DM Mono', monospace; font-size: 17px; font-weight: 700; letter-spacing: -0.5px; }
-
-  /* ---- toast ---- */
-  .toast {
-    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
-    background: var(--text); color: var(--bg);
-    padding: 10px 22px; border-radius: 99px; font-size: 13px; font-weight: 500;
-    opacity: 0; transition: opacity 0.25s; pointer-events: none; white-space: nowrap; z-index: 9999;
-  }
-  .toast.show { opacity: 1; }
-
-  /* ---- animations ---- */
-  @keyframes slideIn { from { transform: translateY(-6px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-  @keyframes pop { 0%{transform:scale(0.85);opacity:0} 60%{transform:scale(1.04);opacity:1} 100%{transform:scale(1)} }
-  .pop { animation: pop 0.4s ease-out; }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif;-webkit-font-smoothing:antialiased;}
+  #app{max-width:430px;margin:0 auto;min-height:100%;padding:0 0 48px;}
+  .header{padding:56px 20px 20px;border-bottom:1px solid var(--border);margin-bottom:24px;}
+  .header h1{font-size:22px;font-weight:700;letter-spacing:-0.5px;}
+  .header p{font-size:12px;color:var(--text2);margin-top:3px;}
+  .screen{display:none;padding:0 20px;}
+  .screen.active{display:block;}
+  .lbl{font-size:11px;font-weight:700;letter-spacing:0.8px;color:var(--text2);text-transform:uppercase;margin-bottom:10px;}
+  .input-row{display:flex;gap:8px;align-items:center;margin-bottom:20px;}
+  input[type="number"],input[type="date"]{flex:1;font-family:'DM Mono',monospace;font-size:24px;font-weight:500;padding:14px 16px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:#fff;color:var(--text);text-align:center;outline:none;transition:border-color 0.2s;-webkit-appearance:none;}
+  input[type="date"]{font-size:16px;}
+  input[type="number"]:focus,input[type="date"]:focus{border-color:var(--text);}
+  .unit{font-size:14px;color:var(--text2);font-weight:500;white-space:nowrap;}
+  .btn{width:100%;padding:15px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:#fff;color:var(--text);font-size:15px;font-weight:600;font-family:'Noto Sans JP',sans-serif;cursor:pointer;margin-bottom:10px;transition:background 0.15s,transform 0.1s,opacity 0.15s;letter-spacing:-0.2px;}
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--text);color:var(--bg);border-color:var(--text);}
+  .btn-primary:active{opacity:0.8;}
+  .btn-danger{color:var(--red);border-color:#F5C4C4;}
+  .btn-ghost{background:transparent;border-color:transparent;color:var(--text2);font-size:14px;}
+  .btn-yellow{color:#7A5C00;border-color:#F0D890;background:#FFFBEA;}
+  .banner{border-radius:var(--radius-sm);padding:13px 15px;margin-bottom:16px;font-size:13px;font-weight:500;line-height:1.5;}
+  .banner-green{background:var(--green-light);color:var(--green);border:1px solid var(--green-border);}
+  .banner-teal{background:var(--teal-light);color:var(--teal);border:1px solid var(--teal-border);}
+  .banner-yellow{background:#FFFBEA;color:#7A5C00;border:1px solid #F0D890;}
+  .cheer-box{display:none;gap:12px;align-items:flex-start;background:var(--pink-light);border:1px solid var(--pink-border);border-radius:var(--radius-sm);padding:14px;margin-bottom:14px;}
+  .cheer-box.show{display:flex;animation:slideIn 0.35s ease-out;}
+  .cheer-icon{font-size:22px;line-height:1.3;flex-shrink:0;}
+  .cheer-tag{font-size:10px;font-weight:700;letter-spacing:0.8px;color:var(--pink);margin-bottom:4px;}
+  .cheer-text{font-size:13px;color:#72243E;line-height:1.7;}
+  .gauge-wrap{margin:20px 0 8px;}
+  .gauge-track{height:16px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);overflow:hidden;}
+  .gauge-fill{height:100%;border-radius:8px;background:var(--text);transition:width 0.65s cubic-bezier(0.34,1.56,0.64,1);}
+  .gauge-fill.over{background:linear-gradient(90deg,#2D5A1F 0%,#4A9A35 50%,#1D9E75 100%);}
+  .gauge-meta{display:flex;justify-content:space-between;margin-top:7px;font-size:11px;color:var(--text2);font-family:'DM Mono',monospace;}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+  .stat-card{background:var(--bg2);border-radius:var(--radius-sm);padding:14px;border:1px solid var(--border);}
+  .stat-label{font-size:10px;font-weight:700;letter-spacing:0.7px;color:var(--text2);text-transform:uppercase;margin-bottom:6px;}
+  .stat-value{font-size:22px;font-weight:700;font-family:'DM Mono',monospace;letter-spacing:-1px;line-height:1;}
+  .stat-unit{font-size:12px;font-weight:400;color:var(--text2);margin-left:2px;font-family:'Noto Sans JP',sans-serif;}
+  .divider{height:1px;background:var(--border);margin:20px 0;}
+  .log-scroll{max-height:150px;overflow-y:auto;}
+  .log-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bg3);font-size:13px;}
+  .log-item:last-child{border-bottom:none;}
+  .log-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--text2);margin-right:6px;}
+  .log-val{font-family:'DM Mono',monospace;font-weight:500;color:var(--text2);}
+  .result-hero{background:var(--bg2);border-radius:var(--radius);padding:28px 24px;text-align:center;margin-bottom:16px;border:1px solid var(--border);}
+  .result-time{font-size:48px;font-weight:700;font-family:'DM Mono',monospace;letter-spacing:-3px;line-height:1;margin-bottom:6px;}
+  .result-sub{font-size:13px;color:var(--text2);margin-bottom:16px;}
+  .badge{display:inline-block;padding:5px 16px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:0.3px;}
+  .badge-over{background:var(--teal-light);color:var(--teal);}
+  .badge-achieved{background:var(--green-light);color:var(--green);}
+  .badge-partial{background:var(--bg3);color:var(--text2);}
+  .result-cheer{font-size:13px;color:var(--text2);line-height:1.8;text-align:center;margin-bottom:20px;white-space:pre-line;}
+  .history-item{padding:13px 0;border-bottom:1px solid var(--bg3);}
+  .history-item:last-child{border-bottom:none;}
+  .history-date{font-size:11px;color:var(--text2);margin-bottom:5px;}
+  .history-row{display:flex;justify-content:space-between;align-items:center;}
+  .history-time{font-family:'DM Mono',monospace;font-size:17px;font-weight:700;letter-spacing:-0.5px;}
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:100;align-items:flex-end;justify-content:center;}
+  .modal-overlay.show{display:flex;animation:fadeIn 0.2s;}
+  .modal{background:var(--bg);border-radius:20px 20px 0 0;padding:24px 20px 40px;width:100%;max-width:430px;animation:slideUp 0.3s ease-out;}
+  .modal-title{font-size:16px;font-weight:700;margin-bottom:6px;}
+  .modal-sub{font-size:13px;color:var(--text2);margin-bottom:20px;line-height:1.6;}
+  .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 22px;border-radius:99px;font-size:13px;font-weight:500;opacity:0;transition:opacity 0.25s;pointer-events:none;white-space:nowrap;z-index:9999;}
+  .toast.show{opacity:1;}
+  @keyframes slideIn{from{transform:translateY(-6px);opacity:0}to{transform:translateY(0);opacity:1}}
+  @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes pop{0%{transform:scale(0.85);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+  .pop{animation:pop 0.4s ease-out;}
 </style>
 </head>
 <body>
@@ -218,10 +97,9 @@
     <p id="header-sub">今日の目標を設定して、積み上げよう</p>
   </div>
 
-  <!-- ===== SETUP ===== -->
   <div id="screen-setup" class="screen active">
     <div id="resume-banner" class="banner banner-green" style="display:none"></div>
-
+    <div id="prev-day-banner" class="banner banner-yellow" style="display:none"></div>
     <div class="lbl">目標時間</div>
     <div class="input-row">
       <input type="number" id="goal-hours" min="0" max="24" value="8">
@@ -229,10 +107,9 @@
       <input type="number" id="goal-minutes" min="0" max="59" value="0">
       <span class="unit">分</span>
     </div>
-
     <button class="btn btn-primary" onclick="startSession()">スタート</button>
     <button class="btn" id="resume-btn" style="display:none" onclick="resumeSession()">📂 途中から再開する</button>
-
+    <button class="btn btn-yellow" onclick="showSavePrevModal()">📅 過去の記録を追加する</button>
     <div id="history-section" style="display:none">
       <div class="divider"></div>
       <div class="lbl">過去の記録</div>
@@ -240,7 +117,6 @@
     </div>
   </div>
 
-  <!-- ===== MAIN ===== -->
   <div id="screen-main" class="screen">
     <div id="cheer-box" class="cheer-box">
       <div class="cheer-icon" id="cheer-icon">🌸</div>
@@ -249,373 +125,345 @@
         <div class="cheer-text" id="cheer-text"></div>
       </div>
     </div>
-
     <div id="celebration-goal" class="banner banner-green" style="display:none">🎯 目標達成！本当によく頑張りました！</div>
     <div id="celebration-over" class="banner banner-teal" style="display:none">✨ 目標超え！すごいです、さらに積み上げ中…</div>
-
     <div class="gauge-wrap">
       <div class="gauge-track"><div class="gauge-fill" id="gauge" style="width:0%"></div></div>
       <div class="gauge-meta"><span>0分</span><span id="gauge-pct">0%</span><span id="gauge-goal-label"></span></div>
     </div>
-
     <div class="stat-grid">
-      <div class="stat-card">
-        <div class="stat-label">合計時間</div>
-        <div class="stat-value" id="total-display">0<span class="stat-unit">分</span></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">残り / 超過</div>
-        <div class="stat-value" id="remain-display"><span class="stat-unit">—</span></div>
-      </div>
+      <div class="stat-card"><div class="stat-label">合計時間</div><div class="stat-value" id="total-display">0<span class="stat-unit">分</span></div></div>
+      <div class="stat-card"><div class="stat-label">残り / 超過</div><div class="stat-value" id="remain-display"><span class="stat-unit">—</span></div></div>
     </div>
-
     <div class="lbl">区切りの時間を入力</div>
     <div class="input-row">
       <input type="number" id="add-minutes" min="1" max="999" placeholder="45">
       <span class="unit">分</span>
     </div>
     <button class="btn btn-primary" onclick="addTime()">追加する</button>
-
     <div id="log-section" style="display:none">
       <div class="divider"></div>
       <div class="lbl">記録</div>
       <div class="log-scroll" id="session-log"></div>
     </div>
-
     <div class="divider"></div>
     <button class="btn btn-danger" onclick="finishDay()">今日の勉強を終える</button>
     <button class="btn btn-ghost" onclick="backToSetup()">← 目標を変更する</button>
   </div>
 
-  <!-- ===== RESULT ===== -->
   <div id="screen-result" class="screen">
     <div class="result-hero">
       <div class="result-time" id="result-time"></div>
       <div class="result-sub" id="result-sub"></div>
       <span class="badge" id="result-badge"></span>
     </div>
-
     <div class="stat-grid">
-      <div class="stat-card">
-        <div class="stat-label">目標</div>
-        <div class="stat-value" id="result-goal"></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">セッション数</div>
-        <div class="stat-value" id="result-sessions"></div>
-      </div>
+      <div class="stat-card"><div class="stat-label">目標</div><div class="stat-value" id="result-goal"></div></div>
+      <div class="stat-card"><div class="stat-label">セッション数</div><div class="stat-value" id="result-sessions"></div></div>
     </div>
-
     <p class="result-cheer" id="result-cheer"></p>
-
     <button class="btn btn-primary" onclick="resetAll()">新しい一日を始める</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-prev">
+  <div class="modal">
+    <div class="modal-title">📅 過去の記録を追加</div>
+    <div class="modal-sub">日付と時間を入力して記録できます。押し忘れ・日付またぎのときにも使えます。</div>
+    <div class="lbl">日付</div>
+    <div class="input-row" style="margin-bottom:16px;">
+      <input type="date" id="prev-date">
+    </div>
+    <div class="lbl">目標時間</div>
+    <div class="input-row">
+      <input type="number" id="prev-goal-hours" min="0" max="24" value="8">
+      <span class="unit">時間</span>
+      <input type="number" id="prev-goal-minutes" min="0" max="59" value="0">
+      <span class="unit">分</span>
+    </div>
+    <div class="lbl">勉強した時間</div>
+    <div class="input-row">
+      <input type="number" id="prev-study-hours" min="0" max="24" value="0">
+      <span class="unit">時間</span>
+      <input type="number" id="prev-study-minutes" min="0" max="59" value="0">
+      <span class="unit">分</span>
+    </div>
+    <button class="btn btn-primary" onclick="savePrevDay()">記録する</button>
+    <button class="btn btn-ghost" onclick="closeModal()">キャンセル</button>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY = 'study-tracker-v1';
-const HISTORY_KEY = 'study-history-v1';
+const STORAGE_KEY='study-tracker-v1';
+const HISTORY_KEY='study-history-v1';
+let state=newState();
+let shownMilestones=new Set();
 
-let state = newState();
-let shownMilestones = new Set();
-
-function newState() {
-  return { goalMinutes: 480, totalMinutes: 0, sessions: [], goalReached: false, overReached: false, date: today(), shownMilestones: [] };
+function newState(){return{goalMinutes:480,totalMinutes:0,sessions:[],goalReached:false,overReached:false,date:today(),shownMilestones:[]};}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({...state,shownMilestones:[...shownMilestones]}));}catch(e){}}
+function loadState(){try{const r=localStorage.getItem(STORAGE_KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+function loadHistory(){try{const r=localStorage.getItem(HISTORY_KEY);return r?JSON.parse(r):[];}catch(e){return[];}}
+function saveHistory(entry){
+  try{
+    const history=loadHistory();
+    const idx=history.findIndex(h=>h.dateKey===entry.dateKey);
+    if(idx>=0)history[idx]=entry;else history.unshift(entry);
+    localStorage.setItem(HISTORY_KEY,JSON.stringify(history.slice(0,30)));
+  }catch(e){}
 }
 
-// ---- ストレージ (localStorage) ----
-function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, shownMilestones: [...shownMilestones] }));
-  } catch(e) {}
-}
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch(e) { return null; }
-}
-
-function loadHistory() {
-  try {
-    const raw = localStorage.getItem(HISTORY_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch(e) { return []; }
-}
-
-function saveHistory(entry) {
-  try {
-    const history = loadHistory();
-    const idx = history.findIndex(h => h.dateKey === entry.dateKey);
-    if (idx >= 0) history[idx] = entry; else history.unshift(entry);
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 30)));
-  } catch(e) {}
-}
-
-// ---- 応援コメント ----
-const cheerPct = {
-  10: { icon:'🌱', text:'スタートできた！それだけでもう素晴らしい一歩です。' },
-  25: { icon:'🌼', text:'4分の1クリア！いいペースですよ、この調子でいきましょう。' },
-  50: { icon:'🌷', text:'折り返し地点！ここまで来たあなた、ほんとうにえらいです。' },
-  75: { icon:'🌸', text:'あと少し！ゴールが見えてきましたよ、一緒に走り抜けましょう。' },
-  90: { icon:'💐', text:'あともうひと踏ん張り！ゴールまで手が届きそうです。' },
+const cheerPct={
+  10:{icon:'🌱',text:'スタートできた！それだけでもう素晴らしい一歩です。'},
+  25:{icon:'🌼',text:'4分の1クリア！いいペースですよ、この調子でいきましょう。'},
+  50:{icon:'🌷',text:'折り返し地点！ここまで来たあなた、ほんとうにえらいです。'},
+  75:{icon:'🌸',text:'あと少し！ゴールが見えてきましたよ、一緒に走り抜けましょう。'},
+  90:{icon:'💐',text:'あともうひと踏ん張り！ゴールまで手が届きそうです。'},
 };
-const cheerTime = {
-  30:  { icon:'☕', text:'30分経ちましたね。少し姿勢を整えて、深呼吸してみませんか？' },
-  60:  { icon:'🍵', text:'1時間！集中が続いていますね。素直にすごいと思います。' },
-  90:  { icon:'🌿', text:'90分、よく続けています。目を休ませながらいきましょうね。' },
-  120: { icon:'🌙', text:'2時間達成！ここまで来たら本物の集中力です。' },
-  180: { icon:'⭐', text:'3時間、もう尊敬しかないです。今日のあなたは最高です。' },
-  240: { icon:'🌟', text:'4時間！その粘り強さ、きっと大きな力になります。' },
-  300: { icon:'🏅', text:'5時間、信じられません。どうかご自身を褒めてあげてください。' },
-  360: { icon:'🎖', text:'6時間！今日はもう語り継げるレベルです。' },
-  420: { icon:'🏆', text:'7時間…あなたの努力、ちゃんと見ていますよ。' },
+const cheerTime={
+  30:{icon:'☕',text:'30分経ちましたね。少し姿勢を整えて、深呼吸してみませんか？'},
+  60:{icon:'🍵',text:'1時間！集中が続いていますね。素直にすごいと思います。'},
+  90:{icon:'🌿',text:'90分、よく続けています。目を休ませながらいきましょうね。'},
+  120:{icon:'🌙',text:'2時間達成！ここまで来たら本物の集中力です。'},
+  180:{icon:'⭐',text:'3時間、もう尊敬しかないです。今日のあなたは最高です。'},
+  240:{icon:'🌟',text:'4時間！その粘り強さ、きっと大きな力になります。'},
+  300:{icon:'🏅',text:'5時間、信じられません。どうかご自身を褒めてあげてください。'},
+  360:{icon:'🎖',text:'6時間！今日はもう語り継げるレベルです。'},
+  420:{icon:'🏆',text:'7時間…あなたの努力、ちゃんと見ていますよ。'},
 };
-const resultCheers = {
-  over:     ['目標を超えるなんて、本当にすごいです！\nその努力はきっと報われます🌟', '信じられない頑張りを見せてくれました。\n今日のあなたを誇りに思います✨'],
-  achieved: ['目標達成おめでとうございます！\n言葉にできないくらい嬉しいです🎉', 'やり遂げましたね。\n一歩一歩積み上げてきた今日を、大切にしてください🌸'],
-  partial:  ['今日も一生懸命頑張りましたね。\nその積み上げは、絶対に無駄にはなりません。', '完璧じゃなくていい。\n今日やった分だけ、確かに前に進んでいます🌱'],
+const resultCheers={
+  over:['目標を超えるなんて、本当にすごいです！\nその努力はきっと報われます🌟','信じられない頑張りを見せてくれました。\n今日のあなたを誇りに思います✨'],
+  achieved:['目標達成おめでとうございます！\n言葉にできないくらい嬉しいです🎉','やり遂げましたね。\n一歩一歩積み上げてきた今日を、大切にしてください🌸'],
+  partial:['今日も一生懸命頑張りましたね。\nその積み上げは、絶対に無駄にはなりません。','完璧じゃなくていい。\n今日やった分だけ、確かに前に進んでいます🌱'],
 };
 
-// ---- 初期化 ----
-function init() {
-  const saved = loadState();
-  const td = today();
+function init(){
+  const saved=loadState();
+  const td=today();
 
-  if (saved && saved.date === td && saved.totalMinutes > 0) {
-    const { h, m } = toHM(saved.totalMinutes);
-    document.getElementById('resume-banner').style.display = 'block';
-    document.getElementById('resume-banner').innerHTML = `📂 今日の途中データがあります — <strong>${h}時間${m}分</strong>記録済み`;
-    document.getElementById('resume-btn').style.display = 'block';
-    const gh = Math.floor(saved.goalMinutes / 60), gm = saved.goalMinutes % 60;
-    document.getElementById('goal-hours').value = gh;
-    document.getElementById('goal-minutes').value = gm;
+  if(saved&&saved.date===td&&saved.totalMinutes>0){
+    const{h,m}=toHM(saved.totalMinutes);
+    document.getElementById('resume-banner').style.display='block';
+    document.getElementById('resume-banner').innerHTML=`📂 今日の途中データがあります — <strong>${h}時間${m}分</strong>記録済み`;
+    document.getElementById('resume-btn').style.display='block';
+    const gh=Math.floor(saved.goalMinutes/60),gm=saved.goalMinutes%60;
+    document.getElementById('goal-hours').value=gh;
+    document.getElementById('goal-minutes').value=gm;
+  }
+
+  // 日付をまたいだ未保存データがある場合は警告
+  if(saved&&saved.date!==td&&saved.totalMinutes>0){
+    const{h,m}=toHM(saved.totalMinutes);
+    document.getElementById('prev-day-banner').style.display='block';
+    document.getElementById('prev-day-banner').innerHTML=`⚠️ ${saved.date}の記録（<strong>${h}時間${m}分</strong>）が未保存です。下のボタンから保存できます。`;
+    // モーダルにプリセット
+    document.getElementById('prev-date').value=saved.date.replace(/\//g,'-');
+    const pgh=Math.floor(saved.goalMinutes/60),pgm=saved.goalMinutes%60;
+    document.getElementById('prev-goal-hours').value=pgh;
+    document.getElementById('prev-goal-minutes').value=pgm;
+    document.getElementById('prev-study-hours').value=Math.floor(saved.totalMinutes/60);
+    document.getElementById('prev-study-minutes').value=saved.totalMinutes%60;
+  } else {
+    // 昨日の日付をデフォルトに
+    const yesterday=new Date();
+    yesterday.setDate(yesterday.getDate()-1);
+    document.getElementById('prev-date').value=yesterday.toISOString().split('T')[0];
   }
 
   renderHistorySection();
 }
 
-function renderHistorySection() {
-  const history = loadHistory();
-  if (!history.length) return;
-  document.getElementById('history-section').style.display = 'block';
-  document.getElementById('history-list').innerHTML = history.slice(0, 7).map(h => {
-    const { h: hh, m: mm } = toHM(h.totalMinutes);
-    const pct = Math.round((h.totalMinutes / h.goalMinutes) * 100);
-    const over = h.totalMinutes > h.goalMinutes, ach = h.totalMinutes >= h.goalMinutes;
-    const bc = over ? 'badge-over' : ach ? 'badge-achieved' : 'badge-partial';
-    const bt = over ? '目標超え' : ach ? '達成' : pct + '%';
-    return `<div class="history-item">
-      <div class="history-date">${h.dateLabel}</div>
-      <div class="history-row">
-        <span class="history-time">${hh}時間${mm}分</span>
-        <span class="badge ${bc}">${bt}</span>
-      </div>
-    </div>`;
+function renderHistorySection(){
+  const history=loadHistory();
+  const section=document.getElementById('history-section');
+  if(!history.length){section.style.display='none';return;}
+  section.style.display='block';
+  document.getElementById('history-list').innerHTML=history.slice(0,7).map(h=>{
+    const{h:hh,m:mm}=toHM(h.totalMinutes);
+    const pct=Math.round((h.totalMinutes/h.goalMinutes)*100);
+    const over=h.totalMinutes>h.goalMinutes,ach=h.totalMinutes>=h.goalMinutes;
+    const bc=over?'badge-over':ach?'badge-achieved':'badge-partial';
+    const bt=over?'目標超え':ach?'達成':pct+'%';
+    return `<div class="history-item"><div class="history-date">${h.dateLabel}</div><div class="history-row"><span class="history-time">${hh}時間${mm}分</span><span class="badge ${bc}">${bt}</span></div></div>`;
   }).join('');
 }
 
-// ---- セッション開始 / 再開 ----
-function startSession() {
-  const h = parseInt(document.getElementById('goal-hours').value) || 0;
-  const m = parseInt(document.getElementById('goal-minutes').value) || 0;
-  const goal = h * 60 + m;
-  if (goal <= 0) { showToast('目標時間を設定してください'); return; }
-  state = { ...newState(), goalMinutes: goal };
-  shownMilestones = new Set();
-  saveState();
+function showSavePrevModal(){document.getElementById('modal-prev').classList.add('show');}
+function closeModal(){document.getElementById('modal-prev').classList.remove('show');}
+document.getElementById('modal-prev').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+function savePrevDay(){
+  const dateVal=document.getElementById('prev-date').value;
+  if(!dateVal){showToast('日付を選んでください');return;}
+  const gh=parseInt(document.getElementById('prev-goal-hours').value)||0;
+  const gm=parseInt(document.getElementById('prev-goal-minutes').value)||0;
+  const goalMins=gh*60+gm;
+  if(goalMins<=0){showToast('目標時間を入力してください');return;}
+  const sh=parseInt(document.getElementById('prev-study-hours').value)||0;
+  const sm=parseInt(document.getElementById('prev-study-minutes').value)||0;
+  const studyMins=sh*60+sm;
+  if(studyMins<=0){showToast('勉強時間を入力してください');return;}
+
+  const dateKey=dateVal.replace(/-/g,'/');
+  const d=new Date(dateVal+'T00:00:00');
+  const dateLabel=d.toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+  saveHistory({dateKey,dateLabel,totalMinutes:studyMins,goalMinutes:goalMins,sessions:0});
+
+  // 未保存の前日データと同じ日なら削除
+  const saved=loadState();
+  if(saved&&saved.date===dateKey){
+    try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
+    document.getElementById('prev-day-banner').style.display='none';
+  }
+  closeModal();
+  renderHistorySection();
+  showToast('記録しました！');
+}
+
+function startSession(){
+  const h=parseInt(document.getElementById('goal-hours').value)||0;
+  const m=parseInt(document.getElementById('goal-minutes').value)||0;
+  const goal=h*60+m;
+  if(goal<=0){showToast('目標時間を設定してください');return;}
+  state={...newState(),goalMinutes:goal};
+  shownMilestones=new Set();
+  saveState();applyStateToMain();showScreen('main');
+}
+
+function resumeSession(){
+  const saved=loadState();
+  if(!saved)return;
+  state=saved;shownMilestones=new Set(saved.shownMilestones||[]);
   applyStateToMain();
+  if(state.goalReached&&state.overReached)showCelebration('over',false);
+  else if(state.goalReached)showCelebration('goal',false);
   showScreen('main');
 }
 
-function resumeSession() {
-  const saved = loadState();
-  if (!saved) return;
-  state = saved;
-  shownMilestones = new Set(saved.shownMilestones || []);
-  applyStateToMain();
-  if (state.goalReached && state.overReached) showCelebration('over', false);
-  else if (state.goalReached) showCelebration('goal', false);
-  showScreen('main');
+function backToSetup(){showScreen('setup');}
+
+function addTime(){
+  const inp=document.getElementById('add-minutes');
+  const mins=parseInt(inp.value);
+  if(!mins||mins<=0){inp.focus();return;}
+  const prev=state.totalMinutes;
+  state.sessions.push(mins);state.totalMinutes+=mins;
+  if(state.totalMinutes>=state.goalMinutes&&!state.goalReached){state.goalReached=true;showCelebration('goal');}
+  else if(state.totalMinutes>state.goalMinutes&&state.goalReached&&!state.overReached){state.overReached=true;showCelebration('over');}
+  if(!state.goalReached)checkMilestones(prev,state.totalMinutes);
+  inp.value='';saveState();applyStateToMain();
 }
 
-function backToSetup() {
-  showScreen('setup');
-}
-
-// ---- 時間追加 ----
-function addTime() {
-  const inp = document.getElementById('add-minutes');
-  const mins = parseInt(inp.value);
-  if (!mins || mins <= 0) { inp.focus(); return; }
-  const prev = state.totalMinutes;
-  state.sessions.push(mins);
-  state.totalMinutes += mins;
-
-  if (state.totalMinutes >= state.goalMinutes && !state.goalReached) {
-    state.goalReached = true;
-    showCelebration('goal');
-  } else if (state.totalMinutes > state.goalMinutes && state.goalReached && !state.overReached) {
-    state.overReached = true;
-    showCelebration('over');
+function checkMilestones(prev,curr){
+  for(const pct of[10,25,50,75,90]){
+    const threshold=Math.round(state.goalMinutes*pct/100);
+    const key='pct'+pct;
+    if(prev<threshold&&curr>=threshold&&!shownMilestones.has(key)){shownMilestones.add(key);showCheer(cheerPct[pct]);return;}
   }
-
-  if (!state.goalReached) checkMilestones(prev, state.totalMinutes);
-  inp.value = '';
-  saveState();
-  applyStateToMain();
-}
-
-function checkMilestones(prev, curr) {
-  for (const pct of [10, 25, 50, 75, 90]) {
-    const threshold = Math.round(state.goalMinutes * pct / 100);
-    const key = 'pct' + pct;
-    if (prev < threshold && curr >= threshold && !shownMilestones.has(key)) {
-      shownMilestones.add(key);
-      showCheer(cheerPct[pct]);
-      return;
-    }
-  }
-  for (const t of [30, 60, 90, 120, 180, 240, 300, 360, 420]) {
-    const key = 'time' + t;
-    if (prev < t && curr >= t && !shownMilestones.has(key)) {
-      shownMilestones.add(key);
-      showCheer(cheerTime[t]);
-      return;
-    }
+  for(const t of[30,60,90,120,180,240,300,360,420]){
+    const key='time'+t;
+    if(prev<t&&curr>=t&&!shownMilestones.has(key)){shownMilestones.add(key);showCheer(cheerTime[t]);return;}
   }
 }
 
-function showCheer(data) {
-  const box = document.getElementById('cheer-box');
-  document.getElementById('cheer-icon').textContent = data.icon;
-  document.getElementById('cheer-text').textContent = data.text;
-  box.classList.remove('show');
-  void box.offsetWidth;
-  box.classList.add('show');
+function showCheer(data){
+  const box=document.getElementById('cheer-box');
+  document.getElementById('cheer-icon').textContent=data.icon;
+  document.getElementById('cheer-text').textContent=data.text;
+  box.classList.remove('show');void box.offsetWidth;box.classList.add('show');
 }
 
-// ---- UI更新 ----
-function applyStateToMain() {
-  const gh = Math.floor(state.goalMinutes / 60), gm = state.goalMinutes % 60;
-  document.getElementById('header-sub').textContent = `目標: ${gh}時間${gm > 0 ? gm + '分' : ''}（${state.goalMinutes}分）`;
-  document.getElementById('gauge-goal-label').textContent = state.goalMinutes + '分';
-
-  const pct = Math.min((state.totalMinutes / state.goalMinutes) * 100, 100);
-  const gauge = document.getElementById('gauge');
-  gauge.style.width = pct + '%';
-  gauge.className = 'gauge-fill' + (state.totalMinutes > state.goalMinutes ? ' over' : '');
-  document.getElementById('gauge-pct').textContent = Math.round(pct) + '%';
-
-  const { h, m } = toHM(state.totalMinutes);
-  document.getElementById('total-display').innerHTML = state.totalMinutes >= 60
-    ? `${h}<span class="stat-unit">時間</span>${m}<span class="stat-unit">分</span>`
-    : `${m}<span class="stat-unit">分</span>`;
-
-  const remain = state.goalMinutes - state.totalMinutes;
-  const rd = document.getElementById('remain-display');
-  if (remain <= 0) {
-    const over = state.totalMinutes - state.goalMinutes;
-    rd.innerHTML = `+${over}<span class="stat-unit">分</span>`;
-  } else {
-    const rh = Math.floor(remain / 60), rm = remain % 60;
-    rd.innerHTML = rh > 0
-      ? `${rh}<span class="stat-unit">時</span>${rm}<span class="stat-unit">分</span>`
-      : `${rm}<span class="stat-unit">分</span>`;
-  }
-
+function applyStateToMain(){
+  const gh=Math.floor(state.goalMinutes/60),gm=state.goalMinutes%60;
+  document.getElementById('header-sub').textContent=`目標: ${gh}時間${gm>0?gm+'分':''}（${state.goalMinutes}分）`;
+  document.getElementById('gauge-goal-label').textContent=state.goalMinutes+'分';
+  const pct=Math.min((state.totalMinutes/state.goalMinutes)*100,100);
+  const gauge=document.getElementById('gauge');
+  gauge.style.width=pct+'%';
+  gauge.className='gauge-fill'+(state.totalMinutes>state.goalMinutes?' over':'');
+  document.getElementById('gauge-pct').textContent=Math.round(pct)+'%';
+  const{h,m}=toHM(state.totalMinutes);
+  document.getElementById('total-display').innerHTML=state.totalMinutes>=60
+    ?`${h}<span class="stat-unit">時間</span>${m}<span class="stat-unit">分</span>`
+    :`${m}<span class="stat-unit">分</span>`;
+  const remain=state.goalMinutes-state.totalMinutes;
+  const rd=document.getElementById('remain-display');
+  if(remain<=0){rd.innerHTML=`+${state.totalMinutes-state.goalMinutes}<span class="stat-unit">分</span>`;}
+  else{const rh=Math.floor(remain/60),rm=remain%60;rd.innerHTML=rh>0?`${rh}<span class="stat-unit">時</span>${rm}<span class="stat-unit">分</span>`:`${rm}<span class="stat-unit">分</span>`;}
   renderLog();
 }
 
-function renderLog() {
-  const section = document.getElementById('log-section');
-  const log = document.getElementById('session-log');
-  section.style.display = state.sessions.length ? 'block' : 'none';
-  let html = '';
-  state.sessions.forEach((s, i) => {
-    html = `<div class="log-item"><span><span class="log-num">#${i + 1}</span>${s}分</span><span class="log-val">${toStr(s)}</span></div>` + html;
-  });
-  log.innerHTML = html;
+function renderLog(){
+  const section=document.getElementById('log-section');
+  const log=document.getElementById('session-log');
+  section.style.display=state.sessions.length?'block':'none';
+  let html='';
+  state.sessions.forEach((s,i)=>{html=`<div class="log-item"><span><span class="log-num">#${i+1}</span>${s}分</span><span class="log-val">${toStr(s)}</span></div>`+html;});
+  log.innerHTML=html;
 }
 
-function showCelebration(type, animate = true) {
-  const goalEl = document.getElementById('celebration-goal');
-  const overEl = document.getElementById('celebration-over');
+function showCelebration(type,animate=true){
+  const goalEl=document.getElementById('celebration-goal');
+  const overEl=document.getElementById('celebration-over');
   document.getElementById('cheer-box').classList.remove('show');
-  if (!animate) {
-    if (type === 'goal') { goalEl.style.display = 'block'; }
-    if (type === 'over') { overEl.style.display = 'block'; goalEl.style.display = 'none'; }
+  if(!animate){
+    if(type==='goal')goalEl.style.display='block';
+    if(type==='over'){overEl.style.display='block';goalEl.style.display='none';}
     return;
   }
-  goalEl.style.display = 'none'; overEl.style.display = 'none';
-  setTimeout(() => {
-    if (type === 'goal') { goalEl.style.display = 'block'; goalEl.classList.add('pop'); }
-    if (type === 'over') { overEl.style.display = 'block'; overEl.classList.add('pop'); goalEl.style.display = 'none'; }
-  }, 50);
+  goalEl.style.display='none';overEl.style.display='none';
+  setTimeout(()=>{
+    if(type==='goal'){goalEl.style.display='block';goalEl.classList.add('pop');}
+    if(type==='over'){overEl.style.display='block';overEl.classList.add('pop');goalEl.style.display='none';}
+  },50);
 }
 
-// ---- 終了 ----
-function finishDay() {
-  if (state.totalMinutes === 0) { showToast('まだ時間が記録されていません'); return; }
-  const { h, m } = toHM(state.totalMinutes);
-  const pct = Math.round((state.totalMinutes / state.goalMinutes) * 100);
-  const gh = Math.floor(state.goalMinutes / 60), gm = state.goalMinutes % 60;
-  const dateLabel = new Date().toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' });
-  const dateKey = today();
-
-  document.getElementById('result-time').textContent = `${h}:${String(m).padStart(2, '0')}`;
-  document.getElementById('result-sub').textContent = `${h}時間${m}分（合計 ${state.totalMinutes}分）・目標の${pct}%`;
-  document.getElementById('result-goal').innerHTML = `${gh}<span class="stat-unit">時間</span>${gm > 0 ? gm + '<span class="stat-unit">分</span>' : ''}`;
-  document.getElementById('result-sessions').innerHTML = `${state.sessions.length}<span class="stat-unit">回</span>`;
-
-  const badge = document.getElementById('result-badge');
-  let cheerKey = 'partial';
-  if (state.totalMinutes > state.goalMinutes) { badge.className = 'badge badge-over'; badge.textContent = '目標超え！'; cheerKey = 'over'; }
-  else if (state.totalMinutes >= state.goalMinutes) { badge.className = 'badge badge-achieved'; badge.textContent = '目標達成！'; cheerKey = 'achieved'; }
-  else { badge.className = 'badge badge-partial'; badge.textContent = pct + '% 達成'; }
-
-  const msgs = resultCheers[cheerKey];
-  document.getElementById('result-cheer').textContent = msgs[Math.floor(Math.random() * msgs.length)];
-
-  saveHistory({ dateKey, dateLabel, totalMinutes: state.totalMinutes, goalMinutes: state.goalMinutes, sessions: state.sessions.length });
-  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
-
-  document.getElementById('header-sub').textContent = dateLabel;
+function finishDay(){
+  if(state.totalMinutes===0){showToast('まだ時間が記録されていません');return;}
+  const{h,m}=toHM(state.totalMinutes);
+  const pct=Math.round((state.totalMinutes/state.goalMinutes)*100);
+  const gh=Math.floor(state.goalMinutes/60),gm=state.goalMinutes%60;
+  const dateLabel=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+  const dateKey=today();
+  document.getElementById('result-time').textContent=`${h}:${String(m).padStart(2,'0')}`;
+  document.getElementById('result-sub').textContent=`${h}時間${m}分（合計 ${state.totalMinutes}分）・目標の${pct}%`;
+  document.getElementById('result-goal').innerHTML=`${gh}<span class="stat-unit">時間</span>${gm>0?gm+'<span class="stat-unit">分</span>':''}`;
+  document.getElementById('result-sessions').innerHTML=`${state.sessions.length}<span class="stat-unit">回</span>`;
+  const badge=document.getElementById('result-badge');
+  let cheerKey='partial';
+  if(state.totalMinutes>state.goalMinutes){badge.className='badge badge-over';badge.textContent='目標超え！';cheerKey='over';}
+  else if(state.totalMinutes>=state.goalMinutes){badge.className='badge badge-achieved';badge.textContent='目標達成！';cheerKey='achieved';}
+  else{badge.className='badge badge-partial';badge.textContent=pct+'% 達成';}
+  const msgs=resultCheers[cheerKey];
+  document.getElementById('result-cheer').textContent=msgs[Math.floor(Math.random()*msgs.length)];
+  saveHistory({dateKey,dateLabel,totalMinutes:state.totalMinutes,goalMinutes:state.goalMinutes,sessions:state.sessions.length});
+  try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
+  document.getElementById('header-sub').textContent=dateLabel;
   showScreen('result');
 }
 
-function resetAll() {
-  state = newState();
-  shownMilestones = new Set();
-  document.getElementById('goal-hours').value = 8;
-  document.getElementById('goal-minutes').value = 0;
-  document.getElementById('resume-banner').style.display = 'none';
-  document.getElementById('resume-btn').style.display = 'none';
+function resetAll(){
+  state=newState();shownMilestones=new Set();
+  document.getElementById('goal-hours').value=8;
+  document.getElementById('goal-minutes').value=0;
+  document.getElementById('resume-banner').style.display='none';
+  document.getElementById('resume-btn').style.display='none';
+  document.getElementById('prev-day-banner').style.display='none';
   document.getElementById('cheer-box').classList.remove('show');
-  document.getElementById('celebration-goal').style.display = 'none';
-  document.getElementById('celebration-over').style.display = 'none';
-  document.getElementById('header-sub').textContent = '今日の目標を設定して、積み上げよう';
-  renderHistorySection();
-  showScreen('setup');
+  document.getElementById('celebration-goal').style.display='none';
+  document.getElementById('celebration-over').style.display='none';
+  document.getElementById('header-sub').textContent='今日の目標を設定して、積み上げよう';
+  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+  document.getElementById('prev-date').value=yesterday.toISOString().split('T')[0];
+  renderHistorySection();showScreen('setup');
 }
 
-// ---- ユーティリティ ----
-function showScreen(name) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('screen-' + name).classList.add('active');
-  window.scrollTo(0, 0);
-}
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2200);
-}
-function today() { return new Date().toLocaleDateString('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' }); }
-function toHM(mins) { return { h: Math.floor(mins / 60), m: mins % 60 }; }
-function toStr(mins) { const { h, m } = toHM(mins); return h > 0 ? `${h}時間${m}分` : `${m}分`; }
+function showScreen(name){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+name).classList.add('active');window.scrollTo(0,0);}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+function today(){return new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'});}
+function toHM(mins){return{h:Math.floor(mins/60),m:mins%60};}
+function toStr(mins){const{h,m}=toHM(mins);return h>0?`${h}時間${m}分`:`${m}分`;}
 
 init();
 </script>
